@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Portfolio | Naomi Yamilet</title>
+  <style>
+    :root {
+      --ink: #3a2238;
+      --muted: #7a5c78;
+      --accent: #d8528c;
+      --accent2: #fde8f0;
+      --paper: #ffffff;
+      --bg: #fdf2f6;
+      --line: #f4d0e1;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, rgba(224, 109, 159, 0.75), rgba(240, 163, 196, 0.75)), url('1000018692.jpg') center/cover no-repeat;
+      color: white;
+      padding: 48px 20px 38px;
+      text-align: center;
+      overflow: hidden;
+      border-radius: 0 0 16px 16px;
+    }
+    .header-photo-container {
+      margin-bottom: 15px;
+      display: flex;
+      justify-content: center;
+    }
+    .header-image-placeholder {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      border: 2px dashed rgba(255, 255, 255, 0.8);
+      background: rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      overflow: hidden;
+      transition: background 0.3s;
+    }
+    .header-image-placeholder:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+    .header-image-placeholder img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    header .eyebrow { letter-spacing: 3px; font-size: .8rem; font-weight: bold; }
+    header h1 { margin: 8px 0; font-size: clamp(2rem, 6vw, 3.5rem); }
+    header p { margin: 0; font-size: 1.05rem; }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px;
+      background: #fff;
+      box-shadow: 0 3px 14px rgba(216, 82, 140, 0.12);
+    }
+    nav a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: bold;
+      font-size: .9rem;
+      padding: 7px 11px;
+      border-radius: 20px;
+    }
+    nav a:hover { background: var(--accent2); }
+    main { width: min(1000px, 92%); margin: 28px auto 60px; }
+    section {
+      background: var(--paper);
+      padding: clamp(20px, 4vw, 36px);
+      margin: 22px 0;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: 0 8px 24px rgba(216, 82, 140, 0.06);
+      scroll-margin-top: 80px;
+    }
+    .section-number {
+      color: var(--accent);
+      font-size: .78rem;
+      letter-spacing: 2px;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+    h2 { margin: 4px 0 18px; font-size: 1.7rem; color: #4a2847; }
+    h3 { margin-bottom: 6px; color: var(--accent); }
+    .cover-card {
+      text-align: center;
+      padding: 25px;
+      border: 2px dashed #ecc0d4;
+      border-radius: 14px;
+      background: #fffbfd;
+      text-decoration: none;
+      background-image: none;
+    }
+    .cover-card h2,
+    .cover-card p,
+    .cover-card span {
+      text-decoration: none !important;
+      background-image: none !important;
+      text-shadow: none !important;
+    }
+    .cover-photos {
+      margin: 22px auto 8px;
+      padding: 16px;
+      border: 2px dashed #ecc0d4;
+      border-radius: 12px;
+      background: #fff;
+    }
+    .cover-photos p { margin: 4px 0 12px; color: var(--muted); }
+    .cover-photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .cover-photo-grid img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 9999px;
+      border: 2px solid var(--line);
+    }
+    .details {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      text-align: left;
+      margin-top: 24px;
+    }
+    .detail {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #fdf0f5;
+    }
+    .detail strong { display: block; font-size: .8rem; color: var(--muted); }
+    .english { color: #3a2238; }
+    .spanish { color: var(--muted); font-size: .94rem; }
+    .two-columns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+    }
+    .mini-card {
+      padding: 18px;
+      border-radius: 13px;
+      background: #fff8fa;
+      border: 1px solid var(--line);
+    }
+    .tag {
+      display: inline-block;
+      background: var(--accent2);
+      color: #9d3364;
+      border-radius: 20px;
+      padding: 4px 10px;
+      margin: 3px;
+      font-size: .82rem;
+      font-weight: bold;
+    }
+    .work {
+      border-left: 4px solid var(--accent);
+      padding: 4px 0 8px 18px;
+      margin: 22px 0;
+    }
+    .evidence {
+      min-height: 150px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 16px;
+      border: 2px dashed #ecc0d4;
+      border-radius: 12px;
+      background: #fffbfd;
+      color: var(--muted);
+      overflow: hidden;
+    }
+    .evidence img { max-width: 100%; max-height: 300px; object-fit: contain; border-radius: 8px; }
+    footer { text-align: center; padding: 25px; color: var(--muted); }
+    @media print {
+      body { background: white; }
+      nav, .tip { display: none; }
+      section { box-shadow: none; break-inside: avoid; }
+      main { width: 100%; margin: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-photo-container">
+      <div class="header-image-placeholder" title="Primera imagen">
+        <img src="imagen1.jpg" alt="Header photo">
+      </div>
+    </div>
+    <h1>My E-Portfolio</h1>
+  </header>
+
+  <nav aria-label="Main navigation">
+    <a href="#cover">Cover</a>
+    <a href="#portfolio">What is it?</a>
+    <a href="#about">About me</a>
+    <a href="#works">My works</a>
+    <a href="#evidence">Evidence</a>
+  </nav>
+
+  <main>
+    <section id="cover">
+      <div class="section-number">01 · Cover / Portada</div>
+      <h2>Welcome to my E-Portfolio</h2>
+      <div class="cover-card">
+        <div class="cover-photos">
+          <p><strong>My photos / Mis fotografías</strong></p>
+          <div id="coverPhotoGrid" class="cover-photo-grid">
+            <img src="imagen2.jpg" alt="Cover photo">
+          </div>
+        </div>
+        <div class="details">
+          <div class="detail"><strong>School / Escuela</strong><span contenteditable="true">Escuela Preparatoria Oficial Anexa a la Normal No. 1 de Nezahualcóyotl</span></div>
+          <div class="detail"><strong>Student / Alumno(a)</strong><span contenteditable="true">Tolentino Martínez Naomi Yamilet</span></div>
+          <div class="detail"><strong>Grade and group / Grado y grupo</strong><span contenteditable="true">3-III</span></div>
+          <div class="detail"><strong>Subject / Asignatura</strong><span contenteditable="true">Temas selectos de inglés I</span></div>
+          <div class="detail"><strong>Teacher / Docente</strong><span contenteditable="true">Bitia Pérez Díaz</span></div>
+          <div class="detail"><strong>School year / Ciclo escolar</strong><span contenteditable="true">2026–2027</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="portfolio">
+      <div class="section-number">02 · Use of English</div>
+      <h2>What Is an Electronic Portfolio?</h2>
+      <div class="two-columns">
+        <div class="mini-card">
+          <h3>Definition</h3>
+          <p class="english">An electronic portfolio, or e-portfolio, is a digital collection of a student's work, projects, activities and achievements. It can include texts, photographs, presentations and other evidence of learning.</p>
+        </div>
+        <div class="mini-card">
+          <h3>Purpose</h3>
+          <p class="english">Its purpose is to organize schoolwork, show progress and reflect on what a student has learned. It also helps students develop digital and communication skills.</p>
+        </div>
+        <div class="mini-card">
+          <h3>Why is it useful?</h3>
+          <p class="english">It keeps important work in one place, makes learning easier to review and allows students to share their achievements.</p>
+        </div>
+      </div>
+      <p class="spanish"><strong>En español:</strong> Un portafolio electrónico es una colección digital de trabajos, proyectos y evidencias escolares. Sirve para organizar actividades, mostrar avances y reflexionar sobre lo aprendido.</p>
+    </section>
+
+    <section id="about">
+      <div class="section-number">03 · All About Me</div>
+      <h2>Get to Know Me</h2>
+      <p class="english">Hello! My name is Naomi Yamilet Tolentino Martínez and I am 16 years old. I like drawing, listening to music, planting and spending time with the people I love, such as my friends, my boyfriend and my family. My family includes my mother, Sandra; my sister, Ximena; and my two brothers, Alan and Ali. I also have a pet rabbit named Teodoro.</p>
+      <div class="two-columns">
+        <div class="mini-card">
+          <h3>My Personal Information</h3>
+          <p class="english">Age: <span contenteditable="true">16 years old</span></p>
+          <p class="english">Favorite activities: <span contenteditable="true">Drawing, listening to music and planting</span></p>
+          <p class="english">My pet: <span contenteditable="true">A rabbit named Teodoro</span></p>
+          <p class="english">My family: <span contenteditable="true">My mother Sandra, my sister Ximena, and my brothers Alan and Ali</span></p>
+        </div>
+        <div class="mini-card">
+          <h3>My Hobbies and Interests</h3>
+          <p class="english" contenteditable="true">In my free time, I enjoy drawing, listening to music, taking care of plants and spending time with my friends, my boyfriend and my family.</p>
+          <span class="tag">Drawing</span><span class="tag">Music</span><span class="tag">Plants</span><span class="tag">Family</span>
+        </div>
+        <div class="mini-card">
+          <h3>My Goals</h3>
+          <p class="english" contenteditable="true">My goals are to finish high school, continue studying, improve my English and achieve my personal and academic dreams.</p>
+        </div>
+        <div class="mini-card">
+          <h3>My Strengths</h3>
+          <p class="english" contenteditable="true">I am creative, determined and willing to learn. I try to improve when something is difficult and I value teamwork.</p>
+        </div>
+      </div>
+      <p class="spanish"><strong>En español:</strong> ¡Hola! Me llamo Naomi Yamilet Tolentino Martínez y tengo 16 años. Me gusta dibujar, escuchar música, plantar y pasar tiempo con las personas que amo, como mis amigos, mi novio y mi familia. Mi familia está formada por mi mamá, Sandra; mi hermana, Ximena; y mis dos hermanos, Alan y Ali. También tengo una mascota: un conejo llamado Teodoro.</p>
+    </section>
+
+    <section id="works">
+      <div class="section-number">04 · My Most Significant Works</div>
+      <h2>My Best School Projects</h2>
+      <p class="english">These are some of the activities that represent my learning and effort during this school period.</p>
+
+      <article class="work">
+        <h3>Work 1: Present Perfect</h3>
+        <p><strong>What did I learn?</strong></p>
+        <p class="english" contenteditable="true">The present perfect is used to talk about past actions or experiences that are connected to the present. It is also used for actions that started in the past and continue now. It is formed with have or has + past participle.</p>
+        <p><strong>Why is it important?</strong></p>
+        <p class="english" contenteditable="true">This topic is important because it helps me describe experiences and actions that have a connection with the present.</p>
+        <p><strong>Brief explanation of the topic:</strong></p>
+        <p class="english" contenteditable="true">Example: I have studied English. / She has finished her homework.</p>
+      </article>
+
+      <article class="work">
+        <h3>Work 2: Present Continuous</h3>
+        <p><strong>What did I learn?</strong></p>
+        <p class="english" contenteditable="true">The present continuous is used to describe actions that are happening right now or around the present moment. It is formed with the verb to be (am, is, are) + a verb ending in -ing.</p>
+        <p><strong>Why is it important?</strong></p>
+        <p class="english" contenteditable="true">It is important because it allows me to talk about ongoing activities and what people are currently doing in real time.</p>
+        <p><strong>Brief explanation of the topic:</strong></p>
+        <p class="english" contenteditable="true">Example: I am studying English. / She is reading a book.</p>
+      </article>
+
+      <article class="work">
+        <h3>Work 3: Question Tags</h3>
+        <p><strong>What did I learn?</strong></p>
+        <p class="english" contenteditable="true">Question tags are short questions added to the end of a statement. They are used to confirm information or ask for agreement. Positive statements usually take negative tags, and negative statements usually take positive tags.</p>
+        <p><strong>Why is it important?</strong></p>
+        <p class="english" contenteditable="true">They are useful because they make conversations more natural and help us check information.</p>
+        <p><strong>Brief explanation of the topic:</strong></p>
+        <p class="english" contenteditable="true">Examples: You are a student, aren’t you? / She doesn’t play tennis, does she?</p>
+      </article>
+    </section>
+
+    <section id="evidence">
+      <div class="section-number">05 · Creativity and Images</div>
+      <h2>Evidence of My Work</h2>
+      <p class="english">The following spaces are for photographs or screenshots of my school activities and projects.</p>
+      <div class="two-columns">
+        <div>
+          <h3>Evidence 1</h3>
+          <div class="evidence">
+            <div id="photo1">
+              <img src="imagen3.jpg" alt="Evidence 1">
+            </div>
+          </div>
+        </div>
+        <div>
+          <h3>Evidence 2</h3>
+          <div class="evidence">
+            <div id="photo2">
+              <img src="imagen4.jpg" alt="Evidence 2">
+            </div>
+          </div>
+        </div>
+        <div>
+          <h3>Evidence 3</h3>
+          <div class="evidence">
+            <div id="photo3">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-number">06 · Final Reflection</div>
+      <h2>What Have I Learned?</h2>
+      <p class="english" contenteditable="true">Creating this e-portfolio helped me recognize my progress and the effort I put into my school activities. I learned new concepts, improved my skills and understood that every project is an opportunity to grow. I will continue working to achieve my goals.</p>
+      <p class="spanish">Crear este portafolio me permitió reconocer mis avances y el esfuerzo que dediqué a mis actividades escolares. Aprendí nuevos conceptos y habilidades, y comprendí que cada proyecto es una oportunidad para mejorar.</p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>My E-Portfolio · Naomi Yamilet Tolentino Martínez, 3-III</p>
+  </footer>
+</body>
+</html>
